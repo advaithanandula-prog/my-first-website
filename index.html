@@ -1,46 +1,49 @@
-```html
 <!DOCTYPE html>
-<html>
+<html lang="en">
+
 <head>
-    <title>My Little World</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Little World ♡</title>
 
     <style>
+        * {
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
         body {
-            background-color: #fff8ed;
-            color: #5c4033;
+            background-color: #fff8f2;
+            color: #604638;
             font-family: Georgia, serif;
-            margin: 40px;
+            margin: 0;
             line-height: 1.8;
+        }
+
+        header {
+            text-align: center;
+            padding: 45px 20px 25px;
+            background-color: #f8e8df;
         }
 
         h1 {
             color: #a66a45;
-            text-align: center;
-            font-size: 40px;
+            font-size: 45px;
+            margin-bottom: 5px;
         }
 
-        h2 {
-            color: #9b6848;
-            border-bottom: 2px solid #e8c9a8;
-            padding-bottom: 5px;
-        }
-
-        p {
-            background-color: #f7eadb;
-            padding: 15px;
-            border-radius: 12px;
-        }
-
-        p:hover {
-            background-color: #efd5bb;
-            transition: 0.3s;
+        header p {
+            color: #98735f;
         }
 
         nav {
+            background-color: #f1dfd2;
             text-align: center;
-            background-color: #f2dfca;
             padding: 15px;
-            border-radius: 15px;
+            position: sticky;
+            top: 0;
+            z-index: 10;
         }
 
         nav a {
@@ -55,76 +58,127 @@
             text-decoration: underline;
         }
 
+        section {
+            padding: 35px 8%;
+        }
+
+        h2 {
+            color: #a66a45;
+            border-bottom: 2px solid #ead0bd;
+            padding-bottom: 8px;
+        }
+
+        .intro {
+            background-color: #f8eee6;
+            padding: 20px;
+            border-radius: 15px;
+        }
+
         .avatar {
             display: block;
-            width: 200px;
-            height: auto;
-            margin: 20px auto;
+            width: 190px;
+            margin: 25px auto;
             border-radius: 25px;
             border: 4px solid #e8c9a8;
         }
 
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 22px;
+            margin-top: 25px;
+        }
+
+        .card {
+            background-color: #fff;
+            padding: 15px;
+            border-radius: 16px;
+            text-align: center;
+            box-shadow: 0 3px 12px #eadbd0;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            background-color: #fbede4;
+        }
+
+        .card img {
+            width: 100%;
+            height: 230px;
+            object-fit: cover;
+            border-radius: 12px;
+        }
+
+        .travel img {
+            height: 210px;
+        }
+
+        .card h3 {
+            color: #986747;
+            margin-bottom: 4px;
+        }
+
+        .card p {
+            font-size: 14px;
+            color: #80695b;
+        }
+
+        .contact {
+            background-color: #f8e8df;
+            text-align: center;
+            border-radius: 20px;
+            padding: 25px;
+        }
+
+        .contact a {
+            color: #986747;
+            font-weight: bold;
+        }
+
         footer {
             text-align: center;
-            margin-top: 40px;
-            color: #9b6848;
+            padding: 25px;
+            color: #98735f;
+        }
+
+        @media (max-width: 600px) {
+            nav a {
+                display: inline-block;
+                margin: 5px;
+            }
+
+            h1 {
+                font-size: 34px;
+            }
+
+            section {
+                padding: 25px 6%;
+            }
         }
     </style>
 </head>
 
 <body>
 
-    <h1>My Little World ♡</h1>
+    <header>
+        <h1>My Little World ♡</h1>
+        <p>A little collection of everything I love.</p>
+    </header>
 
     <nav>
         <a href="#about">About Me</a>
         <a href="#hobbies">Hobbies</a>
         <a href="#books">Books</a>
         <a href="#travel">Travel</a>
+        <a href="#contact">Contact</a>
     </nav>
 
-    <h2 id="about">About Me</h2>
+    <!-- ABOUT ME -->
 
-    <img src="Screenshot%202026-12-24%20181110.png"
-         alt="My illustrated avatar"
-         class="avatar">
+    <section id="about">
 
-    <p>
-        Welcome to my little corner of the internet!
-        This is a space where I share a little about myself,
-        my interests and the things I love.
-    </p>
+        <h2>About Me ♡</h2>
 
-    <h2 id="hobbies">My Hobbies</h2>
-
-    <p>
-        I enjoy exploring new interests, being creative,
-        learning new things and spending time doing what I love.
-    </p>
-
-    <h2 id="books">My Book Corner</h2>
-
-    <p>
-        Books take me to different worlds!
-        I love discovering interesting stories and characters.
-    </p>
-
-    <h2 id="travel">My Travel Diary</h2>
-
-    <p>
-        Every place has a story to tell.
-        I love exploring new places and collecting memories.
-    </p>
-
-    <footer>
-        Made with ♡ by me | My Little World 2026
-    </footer>
-
-</body>
-</html>
-```
-        <p>Made with ♡ by me | My Little World 2026</p>
-    </footer>
-
-</body>
-</html>
+        <img
+            src="Screenshot%202026-12-24%20181110.png
