@@ -5,292 +5,321 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>My Little World ♡</title>
 
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
     <style>
         * {
             box-sizing: border-box;
             scroll-behavior: smooth;
         }
 
+        :root {
+            --cream: #fffaf5;
+            --pink: #f6e3e5;
+            --rose: #d9aeb6;
+            --lavender: #eee8f6;
+            --caramel: #b58c72;
+            --brown: #59483f;
+            --muted: #8e7a70;
+            --white: #ffffff;
+        }
+
         body {
             margin: 0;
-            font-family: Georgia, serif;
-            background-color: #fff8f2;
-            color: #604638;
+            background: var(--cream);
+            color: var(--brown);
+            font-family: 'DM Sans', sans-serif;
+            line-height: 1.7;
         }
 
-        header {
-            text-align: center;
-            padding: 55px 20px;
-            background-color: #f8e8df;
+        a {
+            color: inherit;
         }
 
-        header h1 {
-            font-size: 42px;
-            margin-bottom: 10px;
-        }
-
-        header p {
-            font-size: 17px;
-        }
+        /* Navigation */
 
         nav {
-            background-color: #e9d2c3;
-            padding: 16px;
-            text-align: center;
             position: sticky;
             top: 0;
-            z-index: 10;
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 8%;
+            background: rgba(255, 250, 245, 0.95);
+            border-bottom: 1px solid #eee2dc;
+            backdrop-filter: blur(12px);
         }
 
-        nav a {
-            color: #604638;
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 23px;
+            font-weight: bold;
+            color: var(--caramel);
             text-decoration: none;
-            margin: 0 13px;
+        }
+
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 22px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #c17f91;
+        }
+
+        /* Hero */
+
+        .hero {
+            min-height: 510px;
+            padding: 85px 8%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 45px;
+            background:
+                radial-gradient(circle at 85% 20%, #eee8f6 0, transparent 28%),
+                radial-gradient(circle at 10% 90%, #f6e3e5 0, transparent 30%),
+                var(--cream);
+        }
+
+        .hero-text {
+            max-width: 600px;
+        }
+
+        .eyebrow {
+            display: inline-block;
+            padding: 7px 16px;
+            border-radius: 30px;
+            background: var(--pink);
+            color: #956b76;
+            font-size: 12px;
+            letter-spacing: 1px;
             font-weight: bold;
         }
 
-        nav a:hover {
-            color: #a66b54;
-            text-decoration: underline;
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(43px, 7vw, 76px);
+            line-height: 1.13;
+            margin: 22px 0;
         }
 
-        section {
-            padding: 45px 8%;
+        .hero h1 span {
+            color: #bd8796;
+            font-style: italic;
+        }
+
+        .hero p {
+            max-width: 450px;
+            color: var(--muted);
+            font-size: 16px;
+        }
+
+        .hero-button {
+            display: inline-block;
+            margin-top: 22px;
+            padding: 13px 24px;
+            background: var(--brown);
+            color: white;
+            border-radius: 30px;
+            text-decoration: none;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .hero-button:hover {
+            background: #a77c73;
+            transform: translateY(-3px);
+        }
+
+        .hero-decoration {
+            width: 270px;
+            min-width: 220px;
+            height: 320px;
+            background: var(--pink);
+            border: 10px solid white;
+            border-radius: 8px;
+            box-shadow: 0 15px 35px #8b6b5a20;
+            transform: rotate(4deg);
+            display: flex;
+            justify-content: center;
+            align-items: center;
             text-align: center;
+            padding: 20px;
+        }
+
+        .hero-decoration div {
+            font-family: 'Playfair Display', serif;
+            font-size: 27px;
+            line-height: 1.5;
+            color: #956b76;
+        }
+
+        /* General sections */
+
+        section {
+            padding: 85px 8%;
+            text-align: center;
+            scroll-margin-top: 75px;
+        }
+
+        .section-label {
+            color: #bd8796;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 3px;
+            text-transform: uppercase;
         }
 
         h2 {
-            color: #9b6954;
-            font-size: 29px;
-            margin-bottom: 25px;
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(30px, 4vw, 42px);
+            margin: 8px 0 12px;
+            color: var(--brown);
+        }
+
+        .section-description {
+            color: var(--muted);
+            max-width: 550px;
+            margin: 0 auto 38px;
+        }
+
+        /* About */
+
+        #about {
+            background: white;
+        }
+
+        .about-container {
+            max-width: 900px;
+            margin: 45px auto 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 55px;
+            text-align: left;
+        }
+
+        .avatar-frame {
+            background: var(--pink);
+            padding: 14px;
+            border-radius: 150px 150px 20px 20px;
+            transform: rotate(-3deg);
+            box-shadow: 0 10px 25px #59483f12;
         }
 
         .avatar {
-            width: 170px;
-            height: 170px;
+            display: block;
+            width: 210px;
+            height: 270px;
             object-fit: cover;
-            border-radius: 50%;
-            border: 5px solid #e9d2c3;
-            margin-bottom: 15px;
+            border-radius: 140px 140px 12px 12px;
         }
 
-        .intro {
-            max-width: 650px;
-            margin: auto;
-            line-height: 1.8;
+        .about-text {
+            max-width: 470px;
         }
+
+        .about-text h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 27px;
+        }
+
+        .about-text p {
+            color: var(--muted);
+        }
+
+        .little-note {
+            display: inline-block;
+            margin-top: 12px;
+            padding: 12px 17px;
+            background: #f5effa;
+            border-radius: 12px;
+            font-size: 13px;
+            transform: rotate(-1deg);
+        }
+
+        /* Cards */
 
         .cards {
+            max-width: 1050px;
+            margin: 40px auto 0;
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-            gap: 22px;
-            max-width: 1000px;
-            margin: auto;
+            gap: 24px;
         }
 
         .card {
-            background-color: #f8e8df;
-            padding: 22px;
+            background: white;
+            border: 1px solid #f0e7e1;
             border-radius: 18px;
-            box-shadow: 0 4px 12px rgba(96, 70, 56, 0.08);
-            transition: transform 0.3s;
+            padding: 25px;
+            box-shadow: 0 7px 22px #59483f0b;
+            transition: transform 0.3s, box-shadow 0.3s;
         }
 
         .card:hover {
-            transform: translateY(-6px);
+            transform: translateY(-7px);
+            box-shadow: 0 13px 28px #59483f16;
         }
 
         .card h3 {
-            color: #9b6954;
+            font-family: 'Playfair Display', serif;
+            font-size: 21px;
+            margin: 14px 0 6px;
+        }
+
+        .card p {
+            font-size: 14px;
+            color: var(--muted);
+            margin: 5px 0;
+        }
+
+        .hobby-icon {
+            font-size: 36px;
+            background: var(--pink);
+            width: 75px;
+            height: 75px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            margin: auto;
+        }
+
+        .cards .card:nth-child(2) .hobby-icon {
+            background: var(--lavender);
+        }
+
+        .cards .card:nth-child(3) .hobby-icon {
+            background: #f8efd9;
+        }
+
+        .cards .card:nth-child(4) .hobby-icon {
+            background: #e7f0eb;
+        }
+
+        /* Books */
+
+        #books {
+            background: #f9f4f8;
+        }
+
+        .book-card {
+            padding: 22px;
         }
 
         .book-cover {
-            width: 130px;
-            height: 190px;
-            object-fit: cover;
-            border-radius: 8px;
-        }
-
-        .travel-photo {
-            width: 100%;
-            height: 190px;
-            object-fit: cover;
-            border-radius: 12px;
-        }
-
-        #contact {
-            background-color: #f8e8df;
-        }
-
-        footer {
-            text-align: center;
-            padding: 22px;
-            background-color: #e9d2c3;
-        }
-
-        @media (max-width: 600px) {
-            header h1 {
-                font-size: 32px;
-            }
-
-            nav a {
-                display: inline-block;
-                margin: 6px;
-            }
-
-            section {
-                padding: 35px 6%;
-            }
-        }
-    </style>
-</head>
-
-<body>
-
-    <header>
-        <h1>Welcome to My Little World ♡</h1>
-        <p>A little corner filled with my favourite things!</p>
-    </header>
-
-    <nav>
-        <a href="#about">About Me</a>
-        <a href="#hobbies">Hobbies</a>
-        <a href="#books">Book Corner</a>
-        <a href="#travel">Travel Diary</a>
-        <a href="#contact">Contact</a>
-    </nav>
-
-    <section id="about">
-        <h2>About Me ♡</h2>
-
-        <img
-            src="Screenshot%202026-12-24%20181110.png"
-            alt="My illustrated avatar"
-            class="avatar"
-        >
-
-        <div class="intro">
-            <p>Hi! Welcome to my little world!</p>
-            <p>
-                I am someone who loves reading, exploring new places,
-                being creative and discovering new things.
-                This website is a little collection of everything I love.
-            </p>
-        </div>
-    </section>
-
-    <section id="hobbies">
-        <h2>My Hobbies ✿</h2>
-
-        <div class="cards">
-            <div class="card">
-                <h3>📚 Reading</h3>
-                <p>Getting lost in different worlds through books.</p>
-            </div>
-
-            <div class="card">
-                <h3>✈️ Exploring</h3>
-                <p>Discovering new places and experiences.</p>
-            </div>
-
-            <div class="card">
-                <h3>🎨 Creating</h3>
-                <p>Enjoying creativity and trying new ideas.</p>
-            </div>
-
-            <div class="card">
-                <h3>☁️ Dreaming</h3>
-                <p>Imagining possibilities and making plans.</p>
-            </div>
-        </div>
-    </section>
-
-    <section id="books">
-        <h2>My Book Corner 📖</h2>
-
-        <div class="cards">
-            <div class="card">
-                <img
-                    src="https://covers.openlibrary.org/b/title/Harry%20Potter%20and%20the%20Philosopher%27s%20Stone-L.jpg"
-                    alt="Harry Potter book cover"
-                    class="book-cover"
-                >
-                <h3>Harry Potter</h3>
-                <p>All seven books</p>
-                <p>J. K. Rowling</p>
-            </div>
-
-            <div class="card">
-                <img
-                    src="https://covers.openlibrary.org/b/title/Powerless-L.jpg"
-                    alt="Powerless book cover"
-                    class="book-cover"
-                >
-                <h3>Powerless</h3>
-                <p>Lauren Roberts</p>
-            </div>
-
-            <div class="card">
-                <img
-                    src="https://covers.openlibrary.org/b/title/Project%20Hail%20Mary-L.jpg"
-                    alt="Project Hail Mary book cover"
-                    class="book-cover"
-                >
-                <h3>Project Hail Mary</h3>
-                <p>Andy Weir</p>
-            </div>
-
-            <div class="card">
-                <img
-                    src="https://covers.openlibrary.org/b/title/Fourth%20Wing-L.jpg"
-                    alt="Fourth Wing book cover"
-                    class="book-cover"
-                >
-                <h3>Fourth Wing</h3>
-                <p>Rebecca Yarros</p>
-            </div>
-        </div>
-    </section>
-
-    <section id="travel">
-        <h2>My Travel Diary 🌍</h2>
-
-        <div class="cards">
-            <div class="card">
-                <img src="paris.jpg.png" alt="Paris Eiffel Tower" class="travel-photo">
-                <h3>Paris, France</h3>
-                <p>The city of lights.</p>
-            </div>
-
-            <div class="card">
-                <img src="milan.jpg.png" alt="Milan, Italy" class="travel-photo">
-                <h3>Milan, Italy</h3>
-                <p>A city full of style and beauty.</p>
-            </div>
-
-            <div class="card">
-                <img src="kyoto.jpg.png" alt="Kyoto, Japan" class="travel-photo">
-                <h3>Kyoto, Japan</h3>
-                <p>Beautiful streets and traditions.</p>
-            </div>
-
-            <div class="card">
-                <img src="venice.jpg.png" alt="Venice, Italy" class="travel-photo">
-                <h3>Venice, Italy</h3>
-                <p>Dreamy canals and little bridges.</p>
-            </div>
-        </div>
-    </section>
-
-    <section id="contact">
-        <h2>Let's Connect! ♡</h2>
-        <p>Thank you for visiting my little world!</p>
-        <p>Hope you enjoyed exploring it as much as I enjoyed creating it.</p>
-    </section>
-
-    <footer>
-        <p>Made with ♡ by me | My Little World 2026</p>
-    </footer>
-
-</body>
-</html>
+            width: 135px;
+            height: 195px;
+            object-fit
