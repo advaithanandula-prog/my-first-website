@@ -1,325 +1,619 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Little World ♡</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Little World ♡</title>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 
-    <style>
-        * {
-            box-sizing: border-box;
-            scroll-behavior: smooth;
-        }
+<style>
+* {
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
 
-        :root {
-            --cream: #fffaf5;
-            --pink: #f6e3e5;
-            --rose: #d9aeb6;
-            --lavender: #eee8f6;
-            --caramel: #b58c72;
-            --brown: #59483f;
-            --muted: #8e7a70;
-            --white: #ffffff;
-        }
+:root {
+    --cream: #fffaf5;
+    --pink: #f6e3e5;
+    --rose: #d9aeb6;
+    --lavender: #eee8f6;
+    --caramel: #b58c72;
+    --brown: #59483f;
+    --muted: #8e7a70;
+}
 
-        body {
-            margin: 0;
-            background: var(--cream);
-            color: var(--brown);
-            font-family: 'DM Sans', sans-serif;
-            line-height: 1.7;
-        }
+body {
+    margin: 0;
+    background: var(--cream);
+    color: var(--brown);
+    font-family: 'DM Sans', sans-serif;
+    line-height: 1.7;
+}
 
-        a {
-            color: inherit;
-        }
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 16px 8%;
+    background: rgba(255,250,245,.96);
+    border-bottom: 1px solid #eee2dc;
+}
 
-        /* Navigation */
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 23px;
+    font-weight: bold;
+    color: var(--caramel);
+    text-decoration: none;
+}
 
-        nav {
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 16px 8%;
-            background: rgba(255, 250, 245, 0.95);
-            border-bottom: 1px solid #eee2dc;
-            backdrop-filter: blur(12px);
-        }
+.nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+}
 
-        .logo {
-            font-family: 'Playfair Display', serif;
-            font-size: 23px;
-            font-weight: bold;
-            color: var(--caramel);
-            text-decoration: none;
-        }
+.nav-links a {
+    color: var(--brown);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+}
 
-        .nav-links {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 22px;
-        }
+.nav-links a:hover {
+    color: #c17f91;
+}
 
-        .nav-links a {
-            text-decoration: none;
-            font-size: 13px;
-            font-weight: 600;
-            transition: color 0.3s;
-        }
+.hero {
+    min-height: 510px;
+    padding: 85px 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 45px;
+    background:
+        radial-gradient(circle at 85% 20%, #eee8f6, transparent 28%),
+        radial-gradient(circle at 10% 90%, #f6e3e5, transparent 30%),
+        var(--cream);
+}
 
-        .nav-links a:hover {
-            color: #c17f91;
-        }
+.hero-text {
+    max-width: 600px;
+}
 
-        /* Hero */
+.eyebrow {
+    display: inline-block;
+    padding: 7px 16px;
+    border-radius: 30px;
+    background: var(--pink);
+    color: #956b76;
+    font-size: 12px;
+    letter-spacing: 1px;
+    font-weight: bold;
+}
 
-        .hero {
-            min-height: 510px;
-            padding: 85px 8%;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 45px;
-            background:
-                radial-gradient(circle at 85% 20%, #eee8f6 0, transparent 28%),
-                radial-gradient(circle at 10% 90%, #f6e3e5 0, transparent 30%),
-                var(--cream);
-        }
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(43px, 7vw, 76px);
+    line-height: 1.13;
+    margin: 22px 0;
+}
 
-        .hero-text {
-            max-width: 600px;
-        }
+.hero h1 span {
+    color: #bd8796;
+    font-style: italic;
+}
 
-        .eyebrow {
-            display: inline-block;
-            padding: 7px 16px;
-            border-radius: 30px;
-            background: var(--pink);
-            color: #956b76;
-            font-size: 12px;
-            letter-spacing: 1px;
-            font-weight: bold;
-        }
+.hero p {
+    max-width: 450px;
+    color: var(--muted);
+    font-size: 16px;
+}
 
-        .hero h1 {
-            font-family: 'Playfair Display', serif;
-            font-size: clamp(43px, 7vw, 76px);
-            line-height: 1.13;
-            margin: 22px 0;
-        }
+.hero-button {
+    display: inline-block;
+    margin-top: 22px;
+    padding: 13px 24px;
+    background: var(--brown);
+    color: white;
+    border-radius: 30px;
+    text-decoration: none;
+    font-size: 14px;
+}
 
-        .hero h1 span {
-            color: #bd8796;
-            font-style: italic;
-        }
+.hero-button:hover {
+    background: #a77c73;
+    transform: translateY(-3px);
+}
 
-        .hero p {
-            max-width: 450px;
-            color: var(--muted);
-            font-size: 16px;
-        }
+.hero-decoration {
+    width: 270px;
+    min-width: 220px;
+    height: 320px;
+    background: var(--pink);
+    border: 10px solid white;
+    border-radius: 8px;
+    box-shadow: 0 15px 35px #8b6b5a20;
+    transform: rotate(4deg);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+}
 
-        .hero-button {
-            display: inline-block;
-            margin-top: 22px;
-            padding: 13px 24px;
-            background: var(--brown);
-            color: white;
-            border-radius: 30px;
-            text-decoration: none;
-            font-size: 14px;
-            transition: 0.3s;
-        }
+.hero-decoration div {
+    font-family: 'Playfair Display', serif;
+    font-size: 27px;
+    line-height: 1.5;
+    color: #956b76;
+}
 
-        .hero-button:hover {
-            background: #a77c73;
-            transform: translateY(-3px);
-        }
+section {
+    padding: 85px 8%;
+    text-align: center;
+    scroll-margin-top: 75px;
+}
 
-        .hero-decoration {
-            width: 270px;
-            min-width: 220px;
-            height: 320px;
-            background: var(--pink);
-            border: 10px solid white;
-            border-radius: 8px;
-            box-shadow: 0 15px 35px #8b6b5a20;
-            transform: rotate(4deg);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            padding: 20px;
-        }
+.section-label {
+    color: #bd8796;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
 
-        .hero-decoration div {
-            font-family: 'Playfair Display', serif;
-            font-size: 27px;
-            line-height: 1.5;
-            color: #956b76;
-        }
+h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(30px, 4vw, 42px);
+    margin: 8px 0 12px;
+    color: var(--brown);
+}
 
-        /* General sections */
+.section-description {
+    color: var(--muted);
+    max-width: 550px;
+    margin: 0 auto 38px;
+}
 
-        section {
-            padding: 85px 8%;
-            text-align: center;
-            scroll-margin-top: 75px;
-        }
+#about {
+    background: white;
+}
 
-        .section-label {
-            color: #bd8796;
-            font-size: 12px;
-            font-weight: bold;
-            letter-spacing: 3px;
-            text-transform: uppercase;
-        }
+.about-container {
+    max-width: 900px;
+    margin: 45px auto 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 55px;
+    text-align: left;
+}
 
-        h2 {
-            font-family: 'Playfair Display', serif;
-            font-size: clamp(30px, 4vw, 42px);
-            margin: 8px 0 12px;
-            color: var(--brown);
-        }
+.avatar-frame {
+    background: var(--pink);
+    padding: 14px;
+    border-radius: 150px 150px 20px 20px;
+    transform: rotate(-3deg);
+}
 
-        .section-description {
-            color: var(--muted);
-            max-width: 550px;
-            margin: 0 auto 38px;
-        }
+.avatar {
+    display: block;
+    width: 210px;
+    height: 270px;
+    object-fit: cover;
+    border-radius: 140px 140px 12px 12px;
+}
 
-        /* About */
+.about-text {
+    max-width: 470px;
+}
 
-        #about {
-            background: white;
-        }
+.about-text h3,
+.card h3 {
+    font-family: 'Playfair Display', serif;
+}
 
-        .about-container {
-            max-width: 900px;
-            margin: 45px auto 0;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 55px;
-            text-align: left;
-        }
+.about-text h3 {
+    font-size: 27px;
+}
 
-        .avatar-frame {
-            background: var(--pink);
-            padding: 14px;
-            border-radius: 150px 150px 20px 20px;
-            transform: rotate(-3deg);
-            box-shadow: 0 10px 25px #59483f12;
-        }
+.about-text p,
+.card p {
+    color: var(--muted);
+}
 
-        .avatar {
-            display: block;
-            width: 210px;
-            height: 270px;
-            object-fit: cover;
-            border-radius: 140px 140px 12px 12px;
-        }
+.little-note {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 12px 17px;
+    background: #f5effa;
+    border-radius: 12px;
+    font-size: 13px;
+}
 
-        .about-text {
-            max-width: 470px;
-        }
+.cards {
+    max-width: 1050px;
+    margin: 40px auto 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 24px;
+}
 
-        .about-text h3 {
-            font-family: 'Playfair Display', serif;
-            font-size: 27px;
-        }
+.card {
+    background: white;
+    border: 1px solid #f0e7e1;
+    border-radius: 18px;
+    padding: 25px;
+    box-shadow: 0 7px 22px #59483f0b;
+    transition: transform .3s, box-shadow .3s;
+}
 
-        .about-text p {
-            color: var(--muted);
-        }
+.card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 13px 28px #59483f16;
+}
 
-        .little-note {
-            display: inline-block;
-            margin-top: 12px;
-            padding: 12px 17px;
-            background: #f5effa;
-            border-radius: 12px;
-            font-size: 13px;
-            transform: rotate(-1deg);
-        }
+.card h3 {
+    font-size: 21px;
+    margin: 14px 0 6px;
+}
 
-        /* Cards */
+.card p {
+    font-size: 14px;
+    margin: 5px 0;
+}
 
-        .cards {
-            max-width: 1050px;
-            margin: 40px auto 0;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-            gap: 24px;
-        }
+.hobby-icon {
+    font-size: 36px;
+    background: var(--pink);
+    width: 75px;
+    height: 75px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    margin: auto;
+}
 
-        .card {
-            background: white;
-            border: 1px solid #f0e7e1;
-            border-radius: 18px;
-            padding: 25px;
-            box-shadow: 0 7px 22px #59483f0b;
-            transition: transform 0.3s, box-shadow 0.3s;
-        }
+.cards .card:nth-child(2) .hobby-icon {
+    background: var(--lavender);
+}
 
-        .card:hover {
-            transform: translateY(-7px);
-            box-shadow: 0 13px 28px #59483f16;
-        }
+.cards .card:nth-child(3) .hobby-icon {
+    background: #f8efd9;
+}
 
-        .card h3 {
-            font-family: 'Playfair Display', serif;
-            font-size: 21px;
-            margin: 14px 0 6px;
-        }
+.cards .card:nth-child(4) .hobby-icon {
+    background: #e7f0eb;
+}
 
-        .card p {
-            font-size: 14px;
-            color: var(--muted);
-            margin: 5px 0;
-        }
+#books {
+    background: #f9f4f8;
+}
 
-        .hobby-icon {
-            font-size: 36px;
-            background: var(--pink);
-            width: 75px;
-            height: 75px;
-            border-radius: 50%;
-            display: grid;
-            place-items: center;
-            margin: auto;
-        }
+.book-card {
+    padding: 22px;
+}
 
-        .cards .card:nth-child(2) .hobby-icon {
-            background: var(--lavender);
-        }
+.book-cover {
+    width: 135px;
+    height: 195px;
+    object-fit: cover;
+    border-radius: 7px;
+    box-shadow: 0 8px 18px #59483f20;
+}
 
-        .cards .card:nth-child(3) .hobby-icon {
-            background: #f8efd9;
-        }
+.book-card h3 {
+    margin-top: 17px;
+}
 
-        .cards .card:nth-child(4) .hobby-icon {
-            background: #e7f0eb;
-        }
+.book-tag {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 20px;
+    background: var(--lavender);
+    color: #79658e;
+    font-size: 11px;
+    margin-top: 8px;
+}
 
-        /* Books */
+#travel {
+    background: white;
+}
 
-        #books {
-            background: #f9f4f8;
-        }
+.travel-grid {
+    max-width: 1050px;
+    margin: 40px auto 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+}
 
-        .book-card {
-            padding: 22px;
-        }
+.travel-card {
+    background: #fffaf5;
+    padding: 12px 12px 20px;
+    border-radius: 12px;
+    box-shadow: 0 8px 25px #59483f12;
+    transform: rotate(-1deg);
+    transition: transform .3s;
+}
 
-        .book-cover {
-            width: 135px;
-            height: 195px;
-            object-fit
+.travel-card:nth-child(even) {
+    transform: rotate(1deg);
+}
+
+.travel-card:hover {
+    transform: translateY(-6px) rotate(0);
+}
+
+.travel-photo {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+    border-radius: 7px;
+}
+
+.travel-card h3 {
+    font-family: 'Playfair Display', serif;
+    margin: 13px 0 3px;
+}
+
+.travel-card p {
+    color: var(--muted);
+    font-size: 13px;
+    margin: 0;
+}
+
+#contact {
+    background: var(--lavender);
+}
+
+.contact-note {
+    max-width: 550px;
+    margin: 35px auto 0;
+    padding: 35px;
+    background: white;
+    border-radius: 18px;
+    box-shadow: 0 8px 25px #59483f12;
+}
+
+.contact-note a {
+    color: #a77c91;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    background: var(--brown);
+    color: white;
+    font-size: 13px;
+}
+
+@media (max-width: 700px) {
+    nav {
+        justify-content: center;
+    }
+
+    .nav-links {
+        justify-content: center;
+    }
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+        padding: 65px 7%;
+    }
+
+    .hero p {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-decoration {
+        width: 230px;
+        min-width: 0;
+        height: 260px;
+    }
+
+    .about-container {
+        flex-direction: column;
+        text-align: center;
+        gap: 25px;
+    }
+
+    section {
+        padding: 65px 7%;
+    }
+}
+</style>
+</head>
+<body>
+
+<nav>
+    <a href="#" class="logo">My Little World ♡</a>
+    <div class="nav-links">
+        <a href="#about">About Me</a>
+        <a href="#hobbies">Hobbies</a>
+        <a href="#books">Book Corner</a>
+        <a href="#travel">Travel Diary</a>
+        <a href="#contact">Contact</a>
+    </div>
+</nav>
+
+<header class="hero">
+    <div class="hero-text">
+        <span class="eyebrow">A LITTLE SPACE ABOUT ME ♡</span>
+        <h1>Welcome to my <span>little world.</span></h1>
+        <p>A collection of my favourite things, little adventures, big dreams and everything that makes me me.</p>
+        <a href="#about" class="hero-button">Get to know me ✿</a>
+    </div>
+
+    <div class="hero-decoration">
+        <div>
+            collecting<br>
+            little moments<br>
+            & making<br>
+            memories ♡
+        </div>
+    </div>
+</header>
+
+<section id="about">
+    <span class="section-label">A LITTLE INTRODUCTION</span>
+    <h2>About Me</h2>
+    <p class="section-description">A little glimpse into who I am!</p>
+
+    <div class="about-container">
+        <div class="avatar-frame">
+            <img class="avatar"
+                 src="Screenshot%202026-12-24%20181110.png"
+                 alt="My picture">
+        </div>
+
+        <div class="about-text">
+            <h3>Hey there! ♡</h3>
+            <p>I'm someone who loves discovering new things, making memories, exploring creative ideas and enjoying all the little moments in life.</p>
+            <p>This website is my own little corner of the internet, where I get to share the things I love.</p>
+            <div class="little-note">✨ Dream big, stay curious and keep creating!</div>
+        </div>
+    </div>
+</section>
+
+<section id="hobbies">
+    <span class="section-label">THINGS I LOVE</span>
+    <h2>My Hobbies</h2>
+    <p class="section-description">A few things that make my days more fun.</p>
+
+    <div class="cards">
+        <div class="card">
+            <div class="hobby-icon">📚</div>
+            <h3>Reading</h3>
+            <p>Getting lost in stories and exploring different worlds through books.</p>
+        </div>
+
+        <div class="card">
+            <div class="hobby-icon">🎨</div>
+            <h3>Creativity</h3>
+            <p>Enjoying creative projects, designing and trying new ideas.</p>
+        </div>
+
+        <div class="card">
+            <div class="hobby-icon">✈️</div>
+            <h3>Travelling</h3>
+            <p>Discovering new places, cultures and unforgettable experiences.</p>
+        </div>
+
+        <div class="card">
+            <div class="hobby-icon">🎧</div>
+            <h3>Music</h3>
+            <p>Listening to my favourite songs and enjoying different sounds.</p>
+        </div>
+    </div>
+</section>
+
+<section id="books">
+    <span class="section-label">MY BOOKSHELF</span>
+    <h2>Book Corner</h2>
+    <p class="section-description">Stories and adventures I love reading.</p>
+
+    <div class="cards">
+        <div class="card book-card">
+            <img class="book-cover"
+                 src="https://covers.openlibrary.org/b/title/Harry%20Potter%20and%20the%20Philosopher%27s%20Stone-L.jpg"
+                 alt="Harry Potter book cover">
+            <h3>Harry Potter</h3>
+            <p>J.K. Rowling</p>
+            <span class="book-tag">Fantasy ✨</span>
+        </div>
+
+        <div class="card book-card">
+            <img class="book-cover"
+                 src="https://covers.openlibrary.org/b/title/Powerless-L.jpg"
+                 alt="Powerless book cover">
+            <h3>Powerless</h3>
+            <p>Lauren Roberts</p>
+            <span class="book-tag">Fantasy</span>
+        </div>
+
+        <div class="card book-card">
+            <img class="book-cover"
+                 src="https://covers.openlibrary.org/b/title/Project%20Hail%20Mary-L.jpg"
+                 alt="Project Hail Mary book cover">
+            <h3>Project Hail Mary</h3>
+            <p>Andy Weir</p>
+            <span class="book-tag">Science Fiction</span>
+        </div>
+
+        <div class="card book-card">
+            <img class="book-cover"
+                 src="https://covers.openlibrary.org/b/title/Fourth%20Wing-L.jpg"
+                 alt="Fourth Wing book cover">
+            <h3>Fourth Wing</h3>
+            <p>Rebecca Yarros</p>
+            <span class="book-tag">Fantasy</span>
+        </div>
+    </div>
+</section>
+
+<section id="travel">
+    <span class="section-label">POSTCARDS FROM EVERYWHERE</span>
+    <h2>Travel Diary</h2>
+    <p class="section-description">Some beautiful places I'd love to remember forever.</p>
+
+    <div class="travel-grid">
+        <div class="travel-card">
+            <img class="travel-photo" src="paris.jpg.png" alt="Paris">
+            <h3>Paris, France</h3>
+            <p>The city of lights ♡</p>
+        </div>
+
+        <div class="travel-card">
+            <img class="travel-photo" src="milan.jpg.png" alt="Milan">
+            <h3>Milan, Italy</h3>
+            <p>Fashion, art and beautiful streets.</p>
+        </div>
+
+        <div class="travel-card">
+            <img class="travel-photo" src="kyoto.jpg.png" alt="Kyoto">
+            <h3>Kyoto, Japan</h3>
+            <p>Peaceful temples and timeless beauty.</p>
+        </div>
+
+        <div class="travel-card">
+            <img class="travel-photo" src="venice.jpg.png" alt="Venice">
+            <h3>Venice, Italy</h3>
+            <p>Dreamy canals and little bridges.</p>
+        </div>
+    </div>
+</section>
+
+<section id="contact">
+    <span class="section-label">LET'S CONNECT</span>
+    <h2>Contact Me</h2>
+    <p class="section-description">Thanks for visiting my little corner of the internet!</p>
+
+    <div class="contact-note">
+        <h3 style="font-family: 'Playfair Display', serif;">Stay in touch ♡</h3>
+        <p>I'd love to hear from you!</p>
+        <p>Email: <a href="mailto:your-email@example.com">your-email@example.com</a></p>
+    </div>
+</section>
+
+<footer>
+    Made with ♡ and a little bit of magic.
+    <br>
+    © 2026 My Little World
+</footer>
+
+</body>
+</html>
